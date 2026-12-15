@@ -1,0 +1,20 @@
+# Compiled files and test output
+/build/
+/bin/
+/obj/
+*.exe
+*.pdb
+*.zip
+*.log
+
+# Local settings and personal vocabulary
+settings.txt
+words.txt
+.env
+.env.*
+*.user
+*.suo
+.vs/
+.idea/
+Thumbs.db
+Desktop.ini
