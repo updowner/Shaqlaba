@@ -142,6 +142,27 @@ internal static class Tests
         Equal("بدي شغلك اليوم", smart.Convert("f]d ayg; hgd,l"));
         Equal("شوفو", smart.Convert("a,t,"));
         Equal("VS Code, hello; vs code", smart.Convert("VS Code, hello; vs code"));
+        // The apostrophe key is Arabic tah, even between Latin letters.
+        Equal("قطعة", smart.Convert("r'um"));
+        Equal("بدي قطعة اليوم", smart.Convert("f]d r'um hgd,l"));
+        Equal("قطعة, تطبيق. بطاقة", smart.Convert("r'um, j'fdr. f'hrm"));
+        Equal("خطة مطار مطبخ", smart.Convert("o'm l'hv l'fo"));
+        Equal("قطعة تطبيق", smart.Convert("r’um j‘fdr"));
+        Equal("قطعة", smart.Convert("R'um"));
+        Equal("قطعة", new Smart(null, true).Convert("R'UM"));
+        Equal("'قطعة'", smart.Convert("'r'um'"));
+        Equal("قطعك", smart.Convert("r'u;"));
+        Equal("مرحبا don't قطعة اليوم", smart.Convert("lvpfh don't r'um hgd,l"));
+        Equal("r'um r’um", new Smart(new[] { "r'um" }, false).Convert("r'um r’um"));
+        Equal("r'um r’um", new Smart(new[] { "r’um" }, false).Convert("r'um r’um"));
+        foreach (string kept in new[] {
+            "don't", "don't.", "can't", "we're", "I’m", "i'd", "I’ll", "you've", "he'd", "they’d",
+            "John's", "O'Brien", "O’Connor", "o'neill", "rock'n'roll", "well-known", "O'Brien-Smith",
+            "r'um.txt", "r'um@example.com", "https://example.org/r'um", "docs/r'um", "\u0060r'um\u0060"
+        }) Equal("مرحبا " + kept + " اليوم", smart.Convert("lvpfh " + kept + " hgd,l"));
+        var piece = Plan.Make("editor", "r'um", 4, 4, Mode.Word, false, false, false, null, null);
+        Equal("قطعة", piece.Result);
+        Equal("r'um", Plan.Make("editor", piece.Result, 4, 4, Mode.Word, false, true, false, null, piece.Next).Result);
         // A misspelling with an internal layout key needs two independent neighbours.
         Equal("j]vdffi", smart.Convert("j]vdffi"));
         Equal("مرحبا j]vdffi", smart.Convert("lvpfh j]vdffi"));
@@ -269,6 +290,10 @@ internal static class Tests
             Equal(mixedPrefix + "lvpfh ,whv uk];", box.Text);
             if (live && box is TextBox)
             {
+                box.Text = "don't f]d r'um hgd,l";
+                box.Select(box.TextLength, 0);
+                Hotkey(box, "don't بدي قطعة اليوم", 0, 0, false);
+                Hotkey(box, "don't f]d r'um hgd,l", 0, 0, false);
                 box.Text = "hgsghl ugd;l";
                 box.Select(box.TextLength, 0);
                 Hotkey(box, "السلام عليكم", 0, 0, false);
