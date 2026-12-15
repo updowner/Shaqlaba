@@ -1,64 +1,80 @@
-# Shaqlaba · شَقْلَبة
+# Shaqlaba
 
-كتبت `hgsghl ugd;l` بدل «السلام عليكم»؟ اضغط **F8** لتصحيح النص بمكانه. الأداة بتشتغل محلياً على ويندوز 64 بت مع تخطيطي العربي 101 والإنكليزي الأميركي.
+Fix Arabic and English text typed with the wrong keyboard layout on Windows. Select the text and press **F8** to correct it in place.
 
-**[تحميل Shaqlaba.exe لويندوز x64](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe)** · [تفاصيل الإصدار وبصمة SHA-256](https://github.com/updowner/Shaqlaba/releases/latest)
+[Download Shaqlaba.exe for Windows x64](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe) · [Release notes and SHA-256 checksum](https://github.com/updowner/Shaqlaba/releases/latest)
 
-شغّل الملف مباشرة من دون تثبيت. بتلاقي أيقونة سهمين جنب الساعة، أحياناً ضمن الأيقونات المخفية. الملف التنفيذي غير موقّع رقمياً. فيك كمان تبني البرنامج من الكود الموجود هون.
+Shaqlaba maps keys between **US English** and **Arabic (101)**. It checks each part of a sentence separately, so you can fix one word without switching the rest of the sentence to another language.
 
-## English
-
-Shaqlaba fixes text typed with the wrong keyboard layout on Windows x64. It supports US English and Arabic (101), including sentences that mix both languages.
-
-1. [Download the portable app](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe) and run it. The executable is unsigned. You can also build it locally with `.\Build.ps1`.
-2. Select a passage or place the cursor in a text field. Press **F8** to correct it, or hold **F8** to preview. Release to apply or press **Esc** to cancel.
-3. Repeat the same shortcut within two minutes to restore the previous text. Use **Ctrl + F8** for the last word, **Shift + F8** for the last sentence, or **Alt + F8** to swap every key regardless of spelling.
-
-Right-click the tray icon for settings and the personal dictionary. The interface is in Arabic. Suggestions are off by default. When enabled, they inspect up to 120 characters before the caret locally. Some editors use the clipboard temporarily. A correction can remove rich-text formatting.
-
-## الاختصارات
-
-| الاختصار الافتراضي | شو بيعمل |
+| What you typed | After F8 |
 | --- | --- |
-| **F8** | بيحاول يصحّح الكلمات الغلط ضمن التحديد، أو كل الخانة إذا ما في تحديد. |
-| **F8 مطوّلاً** | بعد حوالي ٤٠٠ ميلي ثانية بتظهر معاينة إذا في تعديل. فلّت الزر للتطبيق، أو اضغط **Esc** وهو مضغوط للإلغاء. |
-| **Ctrl + F8** | تصحيح آخر كلمة قبل المؤشّر. |
-| **Shift + F8** | تصحيح آخر جملة قبل المؤشّر. |
-| **Alt + F8** | عكس حرفي لكل النقرات ضمن التحديد أو الخانة، حتى الكلمات المحمية. |
-| **نفس الاختصار مرة تانية** | بيرجّع النص الأصلي حرفياً طالما الخانة والمقطع ما تغيّروا. |
-| **Ctrl + Z** | تراجع من داخل المحرّر إذا كان بيدعم التراجع. |
-
-الاسترجاع بيحفظ آخر مقطع مؤقتاً بالذاكرة لمدة دقيقتين من آخر تحويل، مع بصمة محتوى الخانة للتأكد إنه ما تغيّر. إذا كان التعديل لجزء من النص، خلّي المؤشّر بنهاية الجزء المصحّح أو حدّده من جديد. تكرار الاختصار بيبدّل بين النسختين. مثلاً `hgsghl ugd;l` بتصير «السلام عليكم» وبترجع بنفس الأحرف، رغم إن «لا» ممكن تنتج من زر واحد أو زرّين.
-
-## أمثلة على F8
-
-| قبل | بعد |
-| --- | --- |
-| `hkh phff hulg شه شلثىف hgd,l` | انا حابب اعمل ai agent اليوم |
-| انا اليوم بدي hulg مشروع جديد باستخدام Python | انا اليوم بدي اعمل مشروع جديد باستخدام Python |
+| `hgsghl ugd;l` | السلام عليكم |
 | `اثممخ صخقمي` | hello world |
-| `lvpfh ;dt;` | مرحبا كيفك |
+| انا اليوم بدي hulg مشروع جديد باستخدام Python | انا اليوم بدي اعمل مشروع جديد باستخدام Python |
+| `hkh phff hulg شه شلثىف hgd,l` | انا حابب اعمل ai agent اليوم |
 
-## من أيقونة السهمين
+## Quick start
 
-اضغط بالزر اليمين على الأيقونة لتغيير الاختصار أو إيقاف الأداة. إذا كان F8 محجوز، الأداة بتجرّب بدائل وبتعرض الاختصارات الفعلية بالقائمة. عند اختيار F9 بتنتقل اختصارات الكلمة والجملة والعكس لـ F9 كمان.
+1. Run **Shaqlaba.exe**. No installation is required. Look for the two arrows in the Windows system tray, including the hidden icons menu.
+2. Select a passage or place the cursor in a text field. **Without a selection, F8 checks the entire field**, which can include a whole document.
+3. Hold **F8** for about 0.4 seconds to preview a correction. Release the key to apply it or press **Esc** while holding it to cancel.
+4. To restore the original text, repeat the same shortcut within two minutes. Leave the cursor at the end of the corrected passage or select that passage again.
 
-- **قاموسي الشخصي** بيحمي أسماءك ومصطلحاتك من التصحيح الذكي. اكتب كلمة بكل سطر واضغط حفظ. لحذفها امسح السطر واحفظ. الاختصارات اللي بتتعرّف عليها الأداة مثل VIST وESP32 وSolidWorks محمية تلقائياً.
-- **مؤشّر اللغة** بيظهر لفترة قصيرة لما تتغيّر اللغة. ع بالأخضر وEN بالأزرق، جنب مؤشّر الكتابة أو الماوس إذا موقع الكتابة غير متاح.
-- **تبديل اللغة بعد التصحيح** بيحاول يضبط لغة الكيبورد حسب آخر كلمة تغيّرت.
-- **تحويل النص المحدّد فقط** بيمنع تصحيح كامل الخانة بدون تحديد. اختصارات آخر كلمة وآخر جملة بتضلّ مخصّصة للمقطع قبل المؤشّر.
-- **اقتراح التصحيح أثناء الكتابة** اختياري ومطفأ افتراضياً. بعد ما توقف شوي، بيقرأ محلياً لحدّ ١٢٠ حرف قبل المؤشّر بالخانات المدعومة. بيقترح تصحيح إذا لقى كلمتين أو أكتر، وبيترك قرار التطبيق إلك. الضغط على F8 بيشغّل التصحيح الذكي للخانة. الاقتراح بيتوقّف بوضع التحديد فقط.
+The executable is unsigned. You can verify its SHA-256 checksum against the release notes or [build from source](#build-and-test).
 
-## الخصوصية والحدود
+## Default shortcuts
 
-- الأداة ما بتسجّل النقرات وما بتبعث النص لخدمة خارجية. بتستخدم قاموس مدمج فيه كلمات شامية، والتدقيق الإملائي المتاح بويندوز، وقاموسك الشخصي. بتتجنّب خانات كلمات السر اللي التطبيق بعرّفها لويندوز.
-- أحياناً بتكون الكلمة معروفة باللغتين أو ما إلها مدخل بالقاموس. إذا ما لقيت الأداة تصحيح واضح، بتترك النص مثل ما هو. حدّد المقطع واستعمل **Alt + F8** للعكس الحرفي. حماية الروابط والإيميلات والمسارات والكود تعتمد على شكل النص، وممكن ما تشمل كل الحالات.
-- التحويل نص عادي، وممكن يضيع تنسيق الجزء المحوّل. بالمستندات الطويلة حدّد الجزء المطلوب. الحد الأعلى ٥٠ ألف وحدة UTF-16 لكل عملية. بعض الحقول ما بتسمح بقراءة النص أو التحديد أو تغيير لغة الإدخال.
-- بخانات ويندوز التقليدية التعديل مباشر. بالخانات الحديثة والمتصفّحات بتستخدم الأداة الحافظة مؤقتاً وبتسترجعها بعد اللصق إذا ما أخدها تطبيق تاني. استنى لحظة قبل ما تنسخ أو تلصق من جديد.
-- عند تعديل الإعدادات أو القاموس بتنحفظ بملفّي `settings.txt` و`words.txt` ضمن `%LOCALAPPDATA%\Shaqlaba`. إذا استخدمت النسخة السابقة، الأداة بتكمل استخدام مجلّد Keyboard Mess القديم لما تلاقي فيه إعداداتك أو قاموسك. ما في تشغيل تلقائي مع ويندوز.
+| Shortcut | Action |
+| --- | --- |
+| **F8** | Correct likely layout mistakes in the selection or the entire field. |
+| **Hold F8** | Preview the proposed correction or restoration. |
+| **Ctrl + F8** | Check the last word before the cursor. |
+| **Shift + F8** | Check the last sentence before the cursor. |
+| **Alt + F8** | Swap every mapped key, including protected words. |
+| **Repeat the shortcut** | Switch between the original and corrected versions while the field is unchanged. |
+| **Ctrl + Z** | Use the editor's own undo command, where supported. |
 
-## البناء والاختبارات
+If F8 is already reserved, Shaqlaba tries another shortcut. Hover over the tray icon to see the active shortcut. Choosing F9 also moves the word, sentence and literal-swap shortcuts to F9.
 
-من PowerShell ضمن مجلد المشروع شغّل `.\Build.ps1 -Core` للفحوصات بدون استخدام خانات على الشاشة، أو `.\Build.ps1 -Test` لاختبار محرّرات ويندوز التجريبية. لاختبار الاختصارات فعلياً شغّل `.\build\Tests.exe --live` بعد بناء الاختبارات وتشغيل البرنامج باختصاراته الافتراضية. اترك نوافذ الاختبار بالمقدّمة أثناء الفحص.
+## Settings
 
-لإعادة بناء البرنامج سكّره من جنب الساعة وشغّل `.\Build.ps1`. بيستخدم مترجم .NET Framework الموجود بويندوز. الأيقونة موجودة ضمن src وممكن توليدها عبر `.\MakeIcon.ps1`.
+Right-click the tray icon to open the menu. The app interface is in Arabic.
+
+- **Personal dictionary** protects names and technical terms from smart correction. Enter one word per line and save. To remove a word, delete its line and save again.
+- **Language indicator** briefly shows a green Arabic letter or a blue EN near the caret when the layout changes. It appears near the mouse pointer when the caret location is unavailable.
+- **Switch layout after correction** asks the editor to use the language of the last corrected word.
+- **Selection only** prevents F8 from checking an entire field by accident. The last-word and last-sentence shortcuts still work at the cursor.
+- **Typing suggestions** are off by default. When enabled, Shaqlaba checks up to 120 characters before the cursor after a short pause. If it finds at least two likely corrections, it shows a suggestion. Press F8 to check the field. Selection-only mode disables suggestions.
+
+## How correction works
+
+Shaqlaba checks candidate words against a built-in vocabulary that includes Levantine Arabic, available Windows spelling dictionaries and your personal dictionary. If a word is ambiguous or unfamiliar, it may stay unchanged. Select it and press **Alt + F8** for a literal swap.
+
+Smart correction tries to preserve URLs, email addresses, file paths and code. These checks use text patterns and can miss unusual formats. Corrections use plain text and may remove formatting. Some editors restrict text access, selection or layout switching. Each correction is limited to 50,000 UTF-16 code units.
+
+## Privacy and storage
+
+- Correction runs locally. Shaqlaba does not log keystrokes or send text to a remote service. It skips password fields that applications identify to Windows.
+- To restore the exact original keystrokes, Shaqlaba keeps the last edited passage and a fingerprint of the field in memory for up to two minutes. This preserves distinctions such as `gh` and `b`, which both produce لا.
+- Standard Windows edit controls support direct replacement. In browsers and some other apps, Shaqlaba temporarily uses the clipboard and restores its contents if another application has not replaced them. Allow a moment before copying or pasting again.
+- Settings and personal words are saved in `%LOCALAPPDATA%\Shaqlaba\settings.txt` and `words.txt`. Existing users may still use the previous `%LOCALAPPDATA%\Keyboard Mess` folder. Shaqlaba does not add itself to Windows startup.
+
+## Build and test
+
+Use PowerShell on Windows x64 with the .NET Framework 4.x compiler installed. Run these commands from the repository root. Exit any running copy of Shaqlaba before rebuilding the executable.
+
+```powershell
+.\Build.ps1 -Core
+.\Build.ps1
+```
+
+The first command checks keyboard mappings, smart correction and restoration without opening test editors. The second builds `Shaqlaba.exe`.
+
+For interactive tests, keep the test windows in the foreground. Run the live shortcut checks only when Shaqlaba is running with its default shortcuts.
+
+```powershell
+.\Build.ps1 -Test
+.\build\Tests.exe --live
+```
+
+The application icon is included in `src`. Run `.\MakeIcon.ps1` to regenerate it.
