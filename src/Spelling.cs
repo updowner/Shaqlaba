@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     // Only the leading methods of each Windows spell-check interface are needed.
     internal static class Spelling

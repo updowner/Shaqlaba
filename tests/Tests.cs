@@ -3,7 +3,7 @@ using System.Threading;
 using System.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-using KeyboardMess;
+using Shaqlaba;
 
 internal static class Tests
 {
@@ -181,7 +181,7 @@ internal static class Tests
 
     private static void Editors(TextBoxBase box)
     {
-        using (var form = new Form { Text = "Keyboard Mess - test", TopMost = true, Width = 420, Height = 135 })
+        using (var form = new Form { Text = "Shaqlaba - test", TopMost = true, Width = 420, Height = 135 })
         {
             box.Multiline = true;
             box.Dock = DockStyle.Fill;

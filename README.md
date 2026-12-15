@@ -1,16 +1,16 @@
-# Keyboard Mess
+# Shaqlaba · شَقْلَبة
 
 كتبت `hgsghl ugd;l` بدل «السلام عليكم»؟ اضغط **F8** لتصحيح النص بمكانه. الأداة بتشتغل محلياً على ويندوز 64 بت مع تخطيطي العربي 101 والإنكليزي الأميركي.
 
-**[تحميل KeyboardMess.exe لويندوز x64](https://github.com/updowner/Keyboard-Mess/releases/latest/download/KeyboardMess.exe)** · [تفاصيل الإصدار وبصمة SHA-256](https://github.com/updowner/Keyboard-Mess/releases/latest)
+**[تحميل Shaqlaba.exe لويندوز x64](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe)** · [تفاصيل الإصدار وبصمة SHA-256](https://github.com/updowner/Shaqlaba/releases/latest)
 
 شغّل الملف مباشرة من دون تثبيت. بتلاقي أيقونة سهمين جنب الساعة، أحياناً ضمن الأيقونات المخفية. الملف التنفيذي غير موقّع رقمياً. فيك كمان تبني البرنامج من الكود الموجود هون.
 
 ## English
 
-Keyboard Mess fixes text typed with the wrong keyboard layout on Windows x64. It supports US English and Arabic (101), including sentences that mix both languages.
+Shaqlaba fixes text typed with the wrong keyboard layout on Windows x64. It supports US English and Arabic (101), including sentences that mix both languages.
 
-1. [Download the portable app](https://github.com/updowner/Keyboard-Mess/releases/latest/download/KeyboardMess.exe) and run it. The executable is unsigned. You can also build it locally with `.\Build.ps1`.
+1. [Download the portable app](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe) and run it. The executable is unsigned. You can also build it locally with `.\Build.ps1`.
 2. Select a passage or place the cursor in a text field. Press **F8** to correct it, or hold **F8** to preview. Release to apply or press **Esc** to cancel.
 3. Repeat the same shortcut within two minutes to restore the previous text. Use **Ctrl + F8** for the last word, **Shift + F8** for the last sentence, or **Alt + F8** to swap every key regardless of spelling.
 
@@ -55,7 +55,7 @@ Right-click the tray icon for settings and the personal dictionary. The interfac
 - أحياناً بتكون الكلمة معروفة باللغتين أو ما إلها مدخل بالقاموس. إذا ما لقيت الأداة تصحيح واضح، بتترك النص مثل ما هو. حدّد المقطع واستعمل **Alt + F8** للعكس الحرفي. حماية الروابط والإيميلات والمسارات والكود تعتمد على شكل النص، وممكن ما تشمل كل الحالات.
 - التحويل نص عادي، وممكن يضيع تنسيق الجزء المحوّل. بالمستندات الطويلة حدّد الجزء المطلوب. الحد الأعلى ٥٠ ألف وحدة UTF-16 لكل عملية. بعض الحقول ما بتسمح بقراءة النص أو التحديد أو تغيير لغة الإدخال.
 - بخانات ويندوز التقليدية التعديل مباشر. بالخانات الحديثة والمتصفّحات بتستخدم الأداة الحافظة مؤقتاً وبتسترجعها بعد اللصق إذا ما أخدها تطبيق تاني. استنى لحظة قبل ما تنسخ أو تلصق من جديد.
-- عند تعديل الإعدادات أو القاموس بتنحفظ بملفّي `settings.txt` و`words.txt` ضمن `%LOCALAPPDATA%\Keyboard Mess`. ما في تشغيل تلقائي مع ويندوز.
+- عند تعديل الإعدادات أو القاموس بتنحفظ بملفّي `settings.txt` و`words.txt` ضمن `%LOCALAPPDATA%\Shaqlaba`. إذا استخدمت النسخة السابقة، الأداة بتكمل استخدام مجلّد Keyboard Mess القديم لما تلاقي فيه إعداداتك أو قاموسك. ما في تشغيل تلقائي مع ويندوز.
 
 ## البناء والاختبارات
 

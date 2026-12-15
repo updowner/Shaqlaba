@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     internal enum Mode { Smart, Word, Sentence, Force }
 

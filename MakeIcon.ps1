@@ -1,6 +1,6 @@
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
-$stream = [IO.File]::Create("$PSScriptRoot\src\KeyboardMess.ico")
+$stream = [IO.File]::Create("$PSScriptRoot\src\Shaqlaba.ico")
 $bin = [IO.BinaryWriter]::new($stream)
 $sizes = @(16,20,24,32,40,48,64,128,256)
 $bin.Write([uint16]0)

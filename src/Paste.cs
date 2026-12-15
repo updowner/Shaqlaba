@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     // Keep the original clipboard formats, including HTML, images and file lists.
     internal sealed class Paste : IDisposable

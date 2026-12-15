@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     // A click-through tool window. Showing a preview must not move the editor's focus.
     internal sealed class Overlay : Form

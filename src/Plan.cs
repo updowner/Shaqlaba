@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     internal sealed class LastEdit
     {

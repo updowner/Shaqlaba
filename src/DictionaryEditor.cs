@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     internal sealed class DictionaryEditor : Form
     {
@@ -16,7 +16,7 @@ namespace KeyboardMess
 
         internal DictionaryEditor(string[] words)
         {
-            Text = "Keyboard Mess   •   قاموسي";
+            Text = "شقلبة   •   قاموسي";
             Font = new Font("Segoe UI", 10);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedDialog;

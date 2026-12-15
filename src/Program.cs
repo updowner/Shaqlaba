@@ -5,16 +5,27 @@ using System.Threading;
 using System.Windows.Forms;
 using System.Reflection;
 
-[assembly: AssemblyTitle("Keyboard Mess")]
+[assembly: AssemblyTitle("Shaqlaba")]
+[assembly: AssemblyProduct("Shaqlaba")]
 [assembly: AssemblyDescription("Arabic and English keyboard layout correction")]
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     internal sealed class Tray : Form
     {
-        private const string NameText = "Keyboard Mess";
-        private static readonly string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), NameText);
+        private const string NameText = "Shaqlaba";
+        private static readonly string directory = SettingsDirectory();
+        private static string SettingsDirectory()
+        {
+            string root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string current = Path.Combine(root, NameText);
+            string legacy = Path.Combine(root, "Keyboard Mess");
+            if (File.Exists(Path.Combine(current, "settings.txt")) || File.Exists(Path.Combine(current, "words.txt")))
+                return current;
+            return File.Exists(Path.Combine(legacy, "settings.txt")) || File.Exists(Path.Combine(legacy, "words.txt"))
+                ? legacy : current;
+        }
         private readonly string settings = Path.Combine(directory, "settings.txt");
         private readonly string dictionary = Path.Combine(directory, "words.txt");
         private readonly string[] labels = { "F8", "F9", "Ctrl + Alt + K", "Ctrl + Shift + F8" };
@@ -49,7 +60,7 @@ namespace KeyboardMess
             icon.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             menu.RightToLeft = RightToLeft.Yes;
             menu.Font = new Font("Segoe UI", 10);
-            menu.Items.Add(new ToolStripMenuItem("العربية  ⇄  English     •     2.0") { Enabled = false });
+            menu.Items.Add(new ToolStripMenuItem("شقلبة   •   Shaqlaba   2.0.1") { Enabled = false });
             menu.Items.Add(new ToolStripSeparator());
             for (int i = 0; i < labels.Length; i++)
             {
@@ -316,6 +327,7 @@ namespace KeyboardMess
         private static void Main()
         {
             bool first;
+            // Keep the original mutex so an older copy cannot compete for the same hotkeys.
             using (var mutex = new Mutex(true, @"Local\KeyboardMess.ArEn", out first))
             {
                 if (!first) { MessageBox.Show("البرنامج شغّال جنب الساعة.", NameText); return; }

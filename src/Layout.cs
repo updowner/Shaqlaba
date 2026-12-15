@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace KeyboardMess
+namespace Shaqlaba
 {
     internal static class Layout
     {

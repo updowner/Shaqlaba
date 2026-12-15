@@ -10,6 +10,6 @@ if ($Test -or $Core) {
     if ($Core) { & .\build\Tests.exe --core } else { & .\build\Tests.exe }
     if ($LASTEXITCODE) { throw 'Tests failed' }
 } else {
-    & "$fx\csc.exe" @flags /target:winexe /win32icon:src\KeyboardMess.ico /out:KeyboardMess.exe src\*.cs
+    & "$fx\csc.exe" @flags /target:winexe /win32icon:src\Shaqlaba.ico /out:Shaqlaba.exe src\*.cs
     if ($LASTEXITCODE) { throw 'Compilation failed' }
 }
