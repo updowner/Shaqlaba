@@ -107,11 +107,11 @@ namespace Shaqlaba
                     length != Send(0xE) || ReadEdit(buffer, length, rich) != doc)
                     throw new OperationCanceledException();
                 CheckFocus();
-                IntPtr output = Marshal.StringToHGlobalUni(plan.Result);
+                IntPtr output = Marshal.StringToHGlobalUni(plan.EditText);
                 try
                 {
                     if (rich) Send(0x458);
-                    Native.Send(focus, 0xB1, (IntPtr)plan.Start, (IntPtr)plan.End);
+                    Native.Send(focus, 0xB1, (IntPtr)plan.EditStart, (IntPtr)plan.End);
                     Native.Send(focus, 0xC2, (IntPtr)1, output);
                     if (rich) Send(0x458);
                 }
@@ -198,34 +198,38 @@ namespace Shaqlaba
             if (!Automation.Compare(element, AutomationElement.FocusedElement) ||
                 pattern.DocumentRange.GetText(2000001) != doc || PrefixLength(pattern, Selection(pattern)) != start ||
                 Selection(pattern).GetText(50001) != selected) throw new OperationCanceledException();
-            if (plan.Start != start || plan.End != end)
+            if (plan.EditStart != start || plan.End != end)
             {
-                if (plan.Start == 0 && plan.End == doc.Length)
+                if (plan.EditStart == 0 && plan.End == doc.Length)
                     Native.Ctrl(Keys.A);
                 else
                 {
                     var part = pattern.DocumentRange;
-                    part.MoveEndpointByRange(TextPatternRangeEndpoint.End, selection, TextPatternRangeEndpoint.End);
-                    if (plan.End != end) throw new OperationCanceledException();
+                    if (plan.End != doc.Length)
+                    {
+                        if (plan.End != end) throw new OperationCanceledException();
+                        part.MoveEndpointByRange(TextPatternRangeEndpoint.End, selection, TextPatternRangeEndpoint.End);
+                    }
                     part.MoveEndpointByRange(TextPatternRangeEndpoint.Start, part, TextPatternRangeEndpoint.End);
-                    part.MoveEndpointByUnit(TextPatternRangeEndpoint.Start, TextUnit.Character, plan.Start - plan.End);
-                    if (part.GetText(50001) != plan.Next.Before) throw new InvalidOperationException(Unsupported);
+                    part.MoveEndpointByUnit(TextPatternRangeEndpoint.Start, TextUnit.Character, plan.EditStart - plan.End);
+                    if (part.GetText(50001) != plan.OriginalText || PrefixLength(pattern, part) != plan.EditStart)
+                        throw new InvalidOperationException(Unsupported);
                     part.Select();
                 }
                 for (int i = 0; i < 10; ++i)
                 {
                     Thread.Sleep(25);
                     CheckEditor(element);
-                    if (Selection(pattern).GetText(50001) == plan.Next.Before) break;
+                    if (Selection(pattern).GetText(50001) == plan.OriginalText) break;
                 }
             }
             using (var paste = new Paste(owner))
             {
-                paste.Insert(plan.Result, delegate {
+                paste.Insert(plan.EditText, delegate {
                     CheckEditor(element);
                     var current = Selection(pattern);
                     if (!Automation.Compare(element, AutomationElement.FocusedElement) ||
-                        current.GetText(50001) != plan.Next.Before || PrefixLength(pattern, current) != plan.Start)
+                        current.GetText(50001) != plan.OriginalText || PrefixLength(pattern, current) != plan.EditStart)
                         throw new OperationCanceledException();
                     CheckFocus();
                 });

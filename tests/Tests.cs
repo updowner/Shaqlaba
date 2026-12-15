@@ -136,6 +136,35 @@ internal static class Tests
         Equal("كيفك", smart.Convert(";dt;"));
         Equal("test x = hulg", smart.Convert("test x = hulg"));
         Equal("وين", smart.Convert(",dk"));
+        Equal("مرحبا وصار عندك", smart.Convert("lvpfh ,whv uk];"));
+        Equal("كيفك, هنيك.", smart.Convert(";dt;, ikd;."));
+        Equal("انا, مرحبا. hello, world;", smart.Convert("hkh, lvpfh. hello, world;"));
+        Equal("بدي شغلك اليوم", smart.Convert("f]d ayg; hgd,l"));
+        Equal("شوفو", smart.Convert("a,t,"));
+        Equal("VS Code, hello; vs code", smart.Convert("VS Code, hello; vs code"));
+        // A misspelling with an internal layout key needs two independent neighbours.
+        Equal("j]vdffi", smart.Convert("j]vdffi"));
+        Equal("مرحبا j]vdffi", smart.Convert("lvpfh j]vdffi"));
+        Equal("مرحبا تدريببه اليوم", smart.Convert("lvpfh j]vdffi hgd,l"));
+        Equal("مرحبا اليوم تدريببه", smart.Convert("lvpfh hgd,l j]vdffi"));
+        Equal("مرحبا اليوم. j]vdffi", smart.Convert("lvpfh hgd,l. j]vdffi"));
+        Equal("مرحبا j]vdffi\nاليوم", smart.Convert("lvpfh j]vdffi\nhgd,l"));
+        Equal("مرحبا j]vdffi اليوم", new Smart(new[] { "j]vdffi" }, false).Convert("lvpfh j]vdffi hgd,l"));
+        Equal("مرحبا https://test.org/a,b j]vdffi اليوم", smart.Convert("lvpfh https://test.org/a,b j]vdffi hgd,l"));
+        Equal("مرحبا اليوم VS Code", smart.Convert("lvpfh hgd,l VS Code"));
+        string prefix = "تم فتح VS Code  ";
+        string wrong = prefix + "f]d ayg; hgd,l";
+        string right = prefix + "بدي شغلك اليوم";
+        var edit = Plan.Make("editor", wrong, 2, 2, Mode.Smart, false, false, false, null, null);
+        Equal(right, edit.Result);
+        Equal(prefix, wrong.Substring(0, edit.EditStart));
+        Equal("بدي شغلك اليوم", edit.EditText);
+        Equal("f]d ayg; hgd,l", edit.OriginalText);
+        var restored = Plan.Make("editor", right, right.Length, right.Length, Mode.Smart, false, true, false, null, edit.Next);
+        Equal(wrong, restored.Result);
+        Equal(prefix, right.Substring(0, restored.EditStart));
+        Equal("بدي شغلك اليوم", Plan.Make("editor", wrong, wrong.Length, wrong.Length, Mode.Sentence,
+            false, false, false, null, null).Result.Substring(prefix.Length));
         Equal("hello   اعمل\r\n\tHello", smart.Convert("hello   hulg\r\n\tأثممخ"));
         Equal("اعمل lvpfh", new Smart(new[] { "lvpfh" }, false).Convert("hulg lvpfh"));
         foreach (string keep in new[] {
@@ -229,6 +258,15 @@ internal static class Tests
             box.Select(4, Mixed.Length);
             new Correction(form.Handle, true, false).Run();
             Equal("قبل " + Correct + " after", box.Text);
+            const string mixedPrefix = "تم فتح VS Code  ";
+            box.Text = mixedPrefix + "lvpfh ,whv uk];";
+            box.Select(1, 0);
+            var checkPrefix = new Correction(form.Handle, false, false);
+            checkPrefix.Run();
+            Equal(mixedPrefix + "مرحبا وصار عندك", box.Text);
+            var restorePrefix = new Correction(form.Handle, false, false) { Last = checkPrefix.Last };
+            restorePrefix.Run();
+            Equal(mixedPrefix + "lvpfh ,whv uk];", box.Text);
             if (live && box is TextBox)
             {
                 box.Text = "hgsghl ugd;l";

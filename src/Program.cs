@@ -8,7 +8,7 @@ using System.Reflection;
 [assembly: AssemblyTitle("Shaqlaba")]
 [assembly: AssemblyProduct("Shaqlaba")]
 [assembly: AssemblyDescription("Arabic and English keyboard layout correction")]
-[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyVersion("2.0.2.0")]
 
 namespace Shaqlaba
 {
@@ -60,7 +60,7 @@ namespace Shaqlaba
             icon.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             menu.RightToLeft = RightToLeft.Yes;
             menu.Font = new Font("Segoe UI", 10);
-            menu.Items.Add(new ToolStripMenuItem("شقلبة   •   Shaqlaba   2.0.1") { Enabled = false });
+            menu.Items.Add(new ToolStripMenuItem("شقلبة   •   Shaqlaba   2.0.2") { Enabled = false });
             menu.Items.Add(new ToolStripSeparator());
             for (int i = 0; i < labels.Length; i++)
             {

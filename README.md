@@ -1,6 +1,10 @@
 # Shaqlaba
 
+**English** · [العربية](docs/README.ar.md)
+
 Fix Arabic and English text typed with the wrong keyboard layout on Windows. Select the text and press **F8** to correct it in place.
+
+كتبت والكيبورد على اللغة الغلط؟ اضغط **F8** لتصحيح النص بمكانه. [اقرأ الدليل بالعربية](docs/README.ar.md).
 
 [Download Shaqlaba.exe for Windows x64](https://github.com/updowner/Shaqlaba/releases/latest/download/Shaqlaba.exe) · [Release notes and SHA-256 checksum](https://github.com/updowner/Shaqlaba/releases/latest)
 
@@ -12,6 +16,7 @@ Shaqlaba maps keys between **US English** and **Arabic (101)**. It checks each p
 | `اثممخ صخقمي` | hello world |
 | انا اليوم بدي hulg مشروع جديد باستخدام Python | انا اليوم بدي اعمل مشروع جديد باستخدام Python |
 | `hkh phff hulg شه شلثىف hgd,l` | انا حابب اعمل ai agent اليوم |
+| `VS Code lvpfh ,whv uk];` | VS Code مرحبا وصار عندك |
 
 ## Quick start
 
@@ -48,7 +53,9 @@ Right-click the tray icon to open the menu. The app interface is in Arabic.
 
 ## How correction works
 
-Shaqlaba checks candidate words against a built-in vocabulary that includes Levantine Arabic, available Windows spelling dictionaries and your personal dictionary. If a word is ambiguous or unfamiliar, it may stay unchanged. Select it and press **Alt + F8** for a literal swap.
+Shaqlaba checks words against a built-in vocabulary that includes Levantine Arabic, available Windows spelling dictionaries and your personal dictionary. It checks the whole word before treating symbols as punctuation. For example, the comma in `,whv` maps to و, and the semicolon in `uk];` maps to ك.
+
+When two nearby words clearly map to Arabic, Shaqlaba can also convert an unfamiliar word that looks like it was typed on the same layout. This preserves the original keystrokes, including spelling mistakes. Smart mode leaves text before the first change in place. To convert a passage that smart mode skipped, select it and press **Alt + F8**.
 
 Smart correction tries to preserve URLs, email addresses, file paths and code. These checks use text patterns and can miss unusual formats. Corrections use plain text and may remove formatting. Some editors restrict text access, selection or layout switching. Each correction is limited to 50,000 UTF-16 code units.
 

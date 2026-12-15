@@ -25,7 +25,10 @@ namespace Shaqlaba
         internal string Result;
         internal bool ToArabic, Repeated;
         internal LastEdit Next;
-        private const string Stops = ".!?؟؛;\r\n";
+        // A US semicolon at the end of a word can be Arabic kaf.
+        private const string Stops = ".!?؟؛\r\n";
+        internal int EditStart;
+        internal string EditText, OriginalText;
 
         private static int Beginning(string doc, int caret, bool word)
         {
@@ -90,6 +93,17 @@ namespace Shaqlaba
                 plan.ToArabic = smart.ToArabic;
             }
             if (input == plan.Result) throw new OperationCanceledException();
+            // Keep the original scope for preview and exact restoration, but leave an
+            // unchanged leading run in the editor so mixed-direction text stays in place.
+            int prefix = 0;
+            if (mode == Mode.Smart)
+            {
+                while (prefix < input.Length && prefix < plan.Result.Length &&
+                    input[prefix] == plan.Result[prefix]) ++prefix;
+            }
+            plan.EditStart = start + prefix;
+            plan.EditText = plan.Result.Substring(prefix);
+            plan.OriginalText = input.Substring(prefix);
             string expected = doc.Substring(0, start) + plan.Result + doc.Substring(end);
             plan.Next = new LastEdit {
                 Target = target, Fingerprint = LastEdit.Hash(expected), Before = input,

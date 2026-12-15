@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Shaqlaba
@@ -13,7 +14,9 @@ namespace Shaqlaba
             "mess program computer laptop you your we me the an a i on to in is are it as of us my go do be at so or by " +
             "and how now today what where new good morning this that for from with work make want like can you " +
             "python javascript openai chatgpt codex google chrome windows whatsapp telegram microsoft github git " +
-            "api ui ux css sql html json cpp usb wifi esp32 solidworks vist android iphone pixel react node linux " +
+            "api ui ux css sql html json cpp usb wifi esp32 solidworks vist android iphone pixel react node linux vs vscode " +
+            "امور أمور امورك وصير وصار شغلك عندك معك عندو معو احكو ناقشو شوفو جربو " +
+            "ناقش صور صورة فيديو فيديوهات تصميم فيني اعطيك وهيك وسهلا ووين " +
             "انا أنا انت أنت انتي هو هي هنن نحنا احنا احب بحب حابب حابة حابين اعمل أعمل نعمل تعمل عمل يعمل بعمل اليوم " +
             "بدي بدك بدنا بديك نشتغل بشتغل اشتغل اعرف بعرف بتعرف عم رح راح في فيك فينا فيني مافي ما فيكم معي مع عنا " +
             "هلق هلأ هلاء هلئ هلا هون هنيك وين ليش شو كيف كيفك كيفكن كيفكم شلونك امتى وقت قديش بكرا مبارح كتير " +
@@ -68,50 +71,129 @@ namespace Shaqlaba
             return found;
         }
 
-        private string Word(string input)
+        private bool Protected(string input)
         {
-            if (input.Length == 0 || input.Length > 60 || personal.Contains(input) || Common.Contains(input) ||
-                Camel.IsMatch(input) || (!caps && input.Length > 1 && Latin.IsMatch(input) && input.ToUpperInvariant() == input))
-                return input;
+            return input.Length == 0 || input.Length > 60 || personal.Contains(input) || Common.Contains(input) ||
+                Camel.IsMatch(input) || (!caps && input.Length > 1 && Latin.IsMatch(input) && input.ToUpperInvariant() == input) ||
+                (Known(input) && !(caps && input.ToUpperInvariant() == input && Latin.IsMatch(input)));
+        }
+
+        private string RecognizedFlip(string input)
+        {
             bool toArabic;
             string flipped = Layout.Flip(input, true, caps, out toArabic);
-            if (flipped == input) return input;
+            if (flipped == input) return null;
             if (!Known(flipped))
             {
                 // Some editors capitalize the first Latin letter of a sentence.
-                if (caps || !char.IsUpper(input[0]) || input.Length < 3 || !Latin.IsMatch(input)) return input;
+                if (caps || !char.IsUpper(input[0]) || input.Length < 3 || !Latin.IsMatch(input)) return null;
                 flipped = Layout.Flip(input.ToLowerInvariant(), true, false, out toArabic);
-                if (!Known(flipped)) return input;
+                if (!Known(flipped)) return null;
             }
-            // For ambiguous short words, prefer what the user actually typed.
-            if (Known(input) && !(caps && input.ToUpperInvariant() == input && Latin.IsMatch(input))) return input;
-            Changes++;
-            ToArabic = toArabic;
             return flipped;
         }
 
-        private string Token(Match match)
+        private sealed class Candidate
+        {
+            internal string Text;
+            internal bool Arabic, NeedsContext;
+        }
+
+        private Candidate Analyze(Match match)
         {
             string s = match.Value;
-            if (match.Groups["skip"].Success || s.Length > 64 || personal.Contains(s)) return s;
+            if (match.Groups["skip"].Success || Protected(s)) return null;
             int left = 0, right = s.Length;
             while (left < right && !char.IsLetter(s[left]) && s[left] < 0x600) ++left;
             while (right > left && (",.;'[]/،؛؟".IndexOf(s[right - 1]) >= 0)) --right;
-            if (left == right) return s;
-            if (left != 0 || right != s.Length)
+            if (left == right) return null;
+            string core = s.Substring(left, right - left);
+            bool hasEdges = core != s;
+            if (hasEdges && Protected(core)) return null;
+
+            // In Arabic (101), ',' and ';' can be letters even on word boundaries.
+            // Try the full key sequence before treating its edges as punctuation.
+            bool arabic = core[0] < 128;
+            string whole = RecognizedFlip(s);
+            if (whole != null && (s[s.Length - 1] != ',' || Common.Contains(whole) || personal.Contains(whole)))
+                return new Candidate { Text = whole, Arabic = arabic };
+            if (hasEdges)
             {
-                string core = s.Substring(left, right - left);
-                if (Known(core)) return s;
-                string changed = Word(core);
-                if (changed != core) return s.Substring(0, left) + changed + s.Substring(right);
+                // Keep a real sentence terminator after a word ending in a keyboard symbol.
+                if (right < s.Length && s.Length > 1)
+                {
+                    string inner = s.Substring(0, s.Length - 1);
+                    string changed = Protected(inner) ? null : RecognizedFlip(inner);
+                    if (changed != null)
+                        return new Candidate { Text = changed + s[s.Length - 1], Arabic = arabic };
+                }
+                string middle = RecognizedFlip(core);
+                if (middle != null)
+                    return new Candidate { Text = s.Substring(0, left) + middle + s.Substring(right), Arabic = arabic };
+                if (whole != null) return new Candidate { Text = whole, Arabic = arabic };
             }
-            return Word(s);
+
+            // Do not guess at names, abbreviations or unknown words in isolation.
+            if (!arabic || core.Length < 4 || core.Length > 25 || core != core.ToLowerInvariant()) return null;
+            bool keySymbols = core.IndexOfAny(new[] { '[', ']', ';', ',', '\'' }) >= 0;
+            if (!keySymbols && (core.Length < 5 || core.IndexOfAny(new[] { 'a','e','i','o','u' }) >= 0)) return null;
+            bool direction;
+            string guess = Layout.Flip(core, true, caps, out direction);
+            if (!Arabic.IsMatch(guess)) return null;
+            return new Candidate { Text = s.Substring(0, left) + guess + s.Substring(right),
+                Arabic = true, NeedsContext = true };
+        }
+
+        private static bool Adjacent(string text, Match left, Match right)
+        {
+            if (left.Value.EndsWith(".", StringComparison.Ordinal)) return false;
+            for (int i = left.Index + left.Length; i < right.Index; ++i)
+                if (text[i] != ' ' && text[i] != '\t') return false;
+            return true;
+        }
+
+        private static bool Supported(string text, MatchCollection matches, Candidate[] candidates, int index)
+        {
+            // Only dictionary-backed neighbours count. Guesses cannot seed more guesses.
+            int count = 0;
+            for (int step = -1; step <= 1; step += 2)
+            {
+                int prev = index;
+                for (int distance = 1; distance <= 2; distance++)
+                {
+                    int pos = index + distance * step;
+                    if (pos < 0 || pos >= candidates.Length) break;
+                    var other = candidates[pos];
+                    if (other == null || !other.Arabic || other.NeedsContext ||
+                        !Adjacent(text, matches[Math.Min(prev, pos)], matches[Math.Max(prev, pos)])) break;
+                    if (++count >= 2) return true;
+                    prev = pos;
+                }
+            }
+            return false;
         }
 
         internal string Convert(string text)
         {
             Changes = 0;
-            return Tokens.Replace(text, Token);
+            var matches = Tokens.Matches(text);
+            var candidates = new Candidate[matches.Count];
+            for (int i = 0; i < matches.Count; ++i) candidates[i] = Analyze(matches[i]);
+            var result = new StringBuilder(text.Length);
+            int copied = 0;
+            for (int i = 0; i < matches.Count; ++i)
+            {
+                var choice = candidates[i];
+                if (choice == null || (choice.NeedsContext && !Supported(text, matches, candidates, i))) continue;
+                var match = matches[i];
+                result.Append(text, copied, match.Index - copied);
+                result.Append(choice.Text);
+                copied = match.Index + match.Length;
+                ++Changes;
+                ToArabic = choice.Arabic;
+            }
+            result.Append(text, copied, text.Length - copied);
+            return result.ToString();
         }
     }
 }
